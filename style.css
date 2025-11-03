@@ -1,0 +1,355 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.game-wrapper {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.instructions {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.game-board {
+    width: 400px;
+    height: 400px;
+    background: #0f172a;
+    border: 2px solid #475569;
+    border-radius: 8px;
+    margin: 0 auto 30px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+    gap: 0;
+    overflow: hidden;
+}
+
+.snake-segment {
+    border-radius: 2px;
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    transition: all 0.05s ease-in-out;
+}
+
+.snake-head {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    z-index: 10;
+}
+
+/* Snake color classes for rainbow effect */
+.snake-color-1 {
+    background: #ff0000; /* Red */
+}
+
+.snake-color-2 {
+    background: #ff7f00; /* Orange */
+}
+
+.snake-color-3 {
+    background: #ffff00; /* Yellow */
+}
+
+.snake-color-4 {
+    background: #00ff00; /* Green */
+}
+
+.snake-color-5 {
+    background: #0000ff; /* Blue */
+}
+
+.snake-color-6 {
+    background: #4b0082; /* Indigo */
+}
+
+.snake-color-7 {
+    background: #9400d3; /* Violet */
+}
+
+.food {
+    background: #ef4444;
+    border-radius: 50%;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    animation: foodPulse 1s ease-in-out infinite;
+}
+
+@keyframes foodPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.score-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.score-label {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    font-size: 48px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.game-over-message {
+    display: none;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid #ef4444;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.game-over-message.show {
+    display: block;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-over-title {
+    color: #fca5a5;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.game-over-score {
+    color: #fecaca;
+    font-size: 14px;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-start {
+    background: #16a34a;
+}
+
+.btn-start:hover {
+    background: #15803d;
+}
+
+.btn-pause {
+    background: #eab308;
+    color: #000000;
+}
+
+.btn-pause:hover {
+    background: #ca8a04;
+    color: #000000;
+}
+
+.btn-resume {
+    background: #2563eb;
+}
+
+.btn-resume:hover {
+    background: #1d4ed8;
+}
+
+.btn-restart {
+    background: #2563eb;
+}
+
+.btn-restart:hover {
+    background: #1d4ed8;
+}
+
+/* Mobile Controls */
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(71, 85, 105, 0.2);
+    border-radius: 8px;
+}
+
+.mobile-buttons-top {
+    display: flex;
+    justify-content: center;
+}
+
+.mobile-buttons-row {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.mobile-btn {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-btn:hover {
+    background: #1d4ed8;
+}
+
+.rules {
+    background: rgba(71, 85, 105, 0.3);
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.rules p {
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.rules-title {
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-wrapper {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .game-board {
+        width: 300px;
+        height: 300px;
+        margin: 0 auto 20px;
+    }
+
+    .snake-segment {
+        width: 14px;
+        height: 14px;
+    }
+
+    .food {
+        width: 15px;
+        height: 15px;
+    }
+
+    .score-value {
+        font-size: 36px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .mobile-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .mobile-controls {
+        gap: 10px;
+        padding: 15px;
+    }
+}
